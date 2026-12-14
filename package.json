@@ -1,0 +1,86 @@
+{
+  "name": "ai-desktop-pet",
+  "productName": "AI Desktop Pet",
+  "version": "0.3.2",
+  "description": "A 3D AI pet that lives on your desktop: chat, daily goals, cards, gear and live duels.",
+  "main": "src/main/main.js",
+  "author": "Zhao Julian",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/duel-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dist:mac": "electron-builder --mac zip --arm64 --x64",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.zhaojulian.aidesktoppet",
+    "productName": "AI Desktop Pet",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "server/**/*",
+      "build/tray*.png",
+      "package.json",
+      "!src/renderer/demo.mjs"
+    ],
+    "asarUnpack": [],
+    "mac": {
+      "category": "public.app-category.games",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSHighResolutionCapable": true
+      }
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    }
+  }
+}

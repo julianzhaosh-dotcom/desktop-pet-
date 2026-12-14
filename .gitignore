@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-out/
+
+# Local environment files. API keys stay on the machine.
+.env
+.env.*
+!.env.example

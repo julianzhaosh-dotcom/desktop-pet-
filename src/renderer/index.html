@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ws: wss: http: https:;" />
+<title>AI Desktop Pet</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <div id="fx"></div>
+  <div id="bubble" class="bubble hidden"></div>
+  <div id="statusChip" class="chip hidden"></div>
+  <div id="panel" class="panel hidden"></div>
+  <div id="petMenu" class="pet-menu hidden"></div>
+  <div id="picker" class="modal hidden"></div>
+  <div id="arena" class="modal hidden"></div>
+  <div id="coach" class="coach hidden"></div>
+  <div id="levelup" class="levelup hidden"></div>
+  <div id="toasts"></div>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
